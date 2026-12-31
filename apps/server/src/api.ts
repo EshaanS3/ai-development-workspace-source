@@ -60,7 +60,11 @@ export async function createApi(options: { logger?: boolean } = {}) {
       throw new DomainError(403, 'Cross-origin requests are disabled.');
     }
     if (request.headers['sec-fetch-site'] === 'cross-site') {
-      throw new DomainError(403, 'Cross-site requests are disabled.');
+      const loadingPublicPage = request.method === 'GET'
+        && request.routeOptions.url === '/'
+        && request.headers['sec-fetch-mode'] === 'navigate'
+        && request.headers['sec-fetch-dest'] === 'document';
+      if (!loadingPublicPage) throw new DomainError(403, 'Cross-site requests are disabled.');
     }
   });
   app.setErrorHandler((error, request, reply) => {

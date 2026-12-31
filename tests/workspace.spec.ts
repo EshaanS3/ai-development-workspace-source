@@ -1,7 +1,20 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 
-test('edits a sample project, approves the diff, and reopens a completed task', async ({ page }) => {
+test('edits a sample project, approves the diff, and reopens a completed task', async ({ page, request }) => {
+  if (!process.env.E2E_BASE_URL) {
+    const headers = {
+      'sec-fetch-site': 'cross-site',
+      'sec-fetch-mode': 'navigate',
+      'sec-fetch-dest': 'document'
+    };
+    const homepage = await request.get('/', { headers });
+    expect(homepage.status()).toBe(200);
+    expect(homepage.headers()['content-type']).toContain('text/html');
+    expect((await request.get('/api/projects', { headers })).status()).toBe(403);
+    expect((await request.post('/api/session', { headers })).status()).toBe(403);
+  }
+
   const useDocker = process.env.E2E_DOCKER === '1';
   const projectName = `Browser ledger ${randomUUID().slice(0, 8)}`;
   const output = page.getByRole('region', { name: 'Execution console' });

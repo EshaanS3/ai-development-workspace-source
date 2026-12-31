@@ -4,9 +4,16 @@ A browser-based coding workspace with an editor, an approval-gated agent, and a 
 
 **[Try the live demo](https://ai-development-workspace.onrender.com/)**
 
-Run a sample task, review the proposed change, and approve it to see the verification results.
+If clicking from GitHub shows “Cross-site requests are disabled,” paste `https://ai-development-workspace.onrender.com/` into your browser’s address bar and press Enter.
+
+![Animated walkthrough showing task submission, review and approval of a code diff, and two passing simulated checks](docs/images/workspace-walkthrough.gif)
+
+<details>
+<summary>Static screenshot</summary>
 
 ![AI Development Workspace showing an approved code diff, a completed sample task, and two passing simulated checks](docs/images/workspace.png)
+
+</details>
 
 ## Start the demo
 
