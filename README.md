@@ -4,6 +4,10 @@ A browser-based coding workspace where you submit a task, review the proposed di
 
 **[Try the live demo](https://ai-development-workspace.onrender.com/)**
 
+**Live demo** uses sample projects, a built-in agent, and simulated checks. Open **Ledger Toolkit** and click **Run task** to try it.
+
+**Local mode** supports an OpenAI-compatible model, applies code edits you approve, and runs supported JavaScript and Python tests in Docker.
+
 ![Submitting a task, approving its diff, and viewing test results](docs/images/workspace-walkthrough.gif)
 
 <details>
@@ -12,8 +16,6 @@ A browser-based coding workspace where you submit a task, review the proposed di
 ![Workspace showing an approved diff and verification results](docs/images/workspace.png)
 
 </details>
-
-The demo uses sample projects, a built-in agent, and simulated checks. Open **Ledger Toolkit** and click **Run task** to try it.
 
 ## Run locally
 
