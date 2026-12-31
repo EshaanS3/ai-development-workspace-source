@@ -2,6 +2,12 @@
 
 A browser-based coding workspace with an editor, an approval-gated agent, and a PostgreSQL job queue. Run the full workflow locally with zero API keys.
 
+**[Try the live demo](https://ai-development-workspace.onrender.com/)**
+
+Run a sample task, review the proposed change, and approve it to see the verification results.
+
+![AI Development Workspace showing an approved code diff, a completed sample task, and two passing simulated checks](docs/images/workspace.png)
+
 ## Start the demo
 
 Requires Node.js 22.12+ and pnpm 8.
