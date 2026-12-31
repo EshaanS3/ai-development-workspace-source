@@ -1,0 +1,53 @@
+{
+  "name": "ai-development-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@8.15.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "tsx apps/server/src/api.ts",
+    "dev:worker": "tsx apps/server/src/worker.ts",
+    "dev:web": "vite --config apps/web/vite.config.ts",
+    "start": "tsx apps/server/src/api.ts",
+    "worker": "tsx apps/server/src/worker.ts",
+    "migrate": "tsx apps/server/src/migrate.ts",
+    "build": "pnpm typecheck && vite build --config apps/web/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run tests/unit.test.ts",
+    "test:integration": "vitest run tests/integration.test.ts",
+    "test:docker": "vitest run tests/docker.test.ts",
+    "test:e2e": "playwright test",
+    "db:embedded": "node scripts/embedded-db.mjs"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^10.3.0",
+    "diff": "^8.0.2",
+    "fastify": "^5.6.2",
+    "pg": "^8.16.3",
+    "tsx": "^4.20.6",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2",
+    "vite": "^7.1.12",
+    "vitest": "^4.1.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "dompurify": "^3.5.0"
+    }
+  }
+}

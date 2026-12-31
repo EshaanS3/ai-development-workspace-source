@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ai-development-workspace
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerCommand: node scripts/run-hosted-demo.mjs
+    healthCheckPath: /ready
+    envVars:
+      - key: WORKER_CONCURRENCY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false

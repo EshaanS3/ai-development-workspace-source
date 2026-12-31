@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: workspace
+      POSTGRES_PASSWORD: workspace
+      POSTGRES_DB: workspace
+    ports:
+      - "127.0.0.1:${WORKSPACE_POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - workspace-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workspace"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+volumes:
+  workspace-db:
